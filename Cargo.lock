@@ -702,10 +702,12 @@ dependencies = [
 
 [[package]]
 name = "nestrs-jwt"
-version = "0.2.2"
+version = "0.2.3"
 dependencies = [
+ "base64",
  "jsonwebtoken",
  "nestrs-nest",
+ "ring",
  "serde",
  "serde_json",
  "thiserror",

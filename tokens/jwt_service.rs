@@ -4,6 +4,7 @@ use crate::tokens::interfaces::{
     GetSecretKeyResult, JwtModuleOptions, JwtRuntimeOptions, JwtSecretRequestType, JwtSignOptions,
     JwtVerifyOptions,
 };
+use crate::tokens::jwt_access_token::{self, JwtEs256AccessTokenOptions};
 use crate::tokens::jwt_errors::JwtServiceError;
 use jsonwebtoken::{DecodingKey, EncodingKey, Header, decode, decode_header, encode};
 use serde::Serialize;
@@ -86,6 +87,21 @@ impl JwtService {
         options: Option<JwtVerifyOptions>,
     ) -> Result<T, JwtServiceError> {
         self.verify(token, options)
+    }
+
+    /// Verify an ES256 access token using the trusted issuer's public JWKS.
+    ///
+    /// Configure the expected issuer and audience independently of the token.
+    /// Fetch or rotate the JWKS from a configured source; this method never
+    /// follows token-supplied URLs. It verifies the token, not a user's live
+    /// session or the caller's authorization policy.
+    pub fn verifyAccessTokenEs256<T: DeserializeOwned>(
+        &self,
+        token: &str,
+        jwks: &Value,
+        options: &JwtEs256AccessTokenOptions,
+    ) -> Result<T, JwtServiceError> {
+        jwt_access_token::verify(token, jwks, options)
     }
 
     pub fn decode<T: DeserializeOwned>(&self, token: &str) -> Result<T, JwtServiceError> {

@@ -1,6 +1,6 @@
 [package]
 name = "nestrs-jwt"
-version = "0.2.2"
+version = "0.2.3"
 edition = "2024"
 rust-version = "1.90"
 description = "JWT service registration for Nest Rust"
@@ -19,7 +19,9 @@ thiserror = "2"
 serde_json = { version = "1", features = ["preserve_order"] }
 serde = { version = "1", features = ["derive"] }
 jsonwebtoken = "9"
+base64 = "0.22"
 nest-core = { package = "nestrs-nest", version = "0.2.4" }
 
 [dev-dependencies]
+ring = "0.17"
 tokio = { version = "1", features = ["macros", "rt"] }

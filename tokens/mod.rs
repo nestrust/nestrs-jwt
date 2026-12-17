@@ -10,6 +10,7 @@
 #![allow(non_snake_case, non_camel_case_types)]
 
 pub mod interfaces;
+mod jwt_access_token;
 pub mod jwt_constants;
 pub mod jwt_errors;
 pub mod jwt_module;
@@ -21,6 +22,7 @@ pub use interfaces::{
     JwtSecretRequestType, JwtSignOptions, JwtVerifyOptions,
 };
 pub use jsonwebtoken::errors::{Error as JsonWebTokenError, ErrorKind};
+pub use jwt_access_token::JwtEs256AccessTokenOptions;
 pub use jwt_constants::JWT_MODULE_OPTIONS;
 pub use jwt_errors::{JwtServiceError, WrongSecretProviderError};
 pub use jwt_module::{DynamicModule, JwtModule, Provider, ProviderKind};
